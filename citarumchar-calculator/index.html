@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karawang Rice-Husk Biochar Screening Tool — CITARUMCHAR (GIC 2026)</title>
+  <style>
+    :root {
+      --bg-page: #F4F6F8;
+      --bg-card: #FFFFFF;
+      --border: #E2E8F0;
+      --border-input: #CBD5E1;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --brand: #0F766E;
+      --brand-dark: #115E59;
+      --forest: #166534;
+      --mint-bg: #ECFDF5;
+      --mint-border: #99F6E4;
+      --amber-bg: #FEF3C7;
+      --amber-soft: #FFFBEB;
+      --amber-border: #F59E0B;
+      --amber-accent: #D97706;
+      --red-bg: #FEF2F2;
+      --red-border: #FECACA;
+      --red-text: #B91C1C;
+      --blue-bg: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --blue-text: #1D4ED8;
+      --text: #1E293B;
+      --muted: #64748B;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: var(--bg-page);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tnum {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shell {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Main White Card matching Prototype */
+    .proto-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .proto-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .proto-header h1 {
+      margin: 0;
+      font-size: 1.375rem;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+    }
+
+    .proto-header p {
+      margin: 3px 0 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .header-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--mint-bg);
+      color: var(--forest);
+      border: 1px solid #BBF7D0;
+      white-space: nowrap;
+    }
+
+    .pill-neutral {
+      background: #F1F5F9;
+      color: #334155;
+      border-color: #CBD5E1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-input);
+      background: #FFFFFF;
+      color: var(--text);
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F8FAFC;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #FFFFFF;
+      border-color: var(--brand);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark);
+    }
+
+    /* Top Amber Warning Banner */
+    .amber-banner {
+      background: #FEF6E6;
+      border: 1px solid #E5B96B;
+      border-radius: 10px;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8125rem;
+      color: #1E293B;
+    }
+
+    .amber-banner-title {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .amber-banner-sub {
+      font-size: 0.78rem;
+      color: #475569;
+      margin-top: 1px;
+    }
+
+    /* 3-Column Input Grid matching Prototype */
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+
+    .field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-box.span-2 {
+      grid-column: span 2;
+    }
+
+    .field-box label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #1E293B;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .input-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border-input);
+      border-radius: 8px;
+      background: #FFFFFF;
+      padding: 6px 10px;
+      gap: 8px;
+    }
+
+    .input-shell:focus-within {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
+    }
+
+    .input-shell input[type="number"] {
+      width: 100%;
+      border: 0;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #0F172A;
+      background: transparent;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+
+    .input-shell input[type="number"]::-webkit-inner-spin-button,
+    .input-shell input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .input-shell input[type="number"]:disabled {
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .unit-tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #475569;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    select.proto-select {
+      width: 100%;
+      border: 1px solid var(--border-input);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: #0F172A;
+      background: #FFFFFF;
+      outline: none;
+    }
+
+    select.proto-select:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
+    }
+
+    input[type="range"].mini-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      margin-top: 2px;
+    }
+
+    input[type="range"].mini-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--brand);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"].mini-slider:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Advanced Economics Collapsible */
+    details.adv-panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #F8FAFC;
+      overflow: hidden;
+    }
+
+    details.adv-panel summary {
+      padding: 9px 14px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    details.adv-panel summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.adv-panel summary::after {
+      content: '+';
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    details.adv-panel[open] summary::after {
+      content: '−';
+    }
+
+    .adv-grid {
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+
+    /* 3 Horizontal Result Strips matching Prototype */
+    .strips-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-strip {
+      display: grid;
+      grid-template-columns: 1fr auto 1.1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px 12px 20px;
+      border-radius: 10px;
+      border: 1px solid #86C5BC;
+      background: linear-gradient(90deg, #E8F5F3 0%, #F7FBFA 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-strip::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: var(--brand);
+    }
+
+    .result-strip.strip-costly {
+      border-color: var(--red-border);
+      background: linear-gradient(90deg, #FEF2F2 0%, #FFFBFB 100%);
+    }
+
+    .result-strip.strip-costly::before {
+      background: var(--red-text);
+    }
+
+    .result-strip.strip-ceiling {
+      border-color: var(--blue-border);
+      background: linear-gradient(90deg, #EFF6FF 0%, #FAFCFF 100%);
+    }
+
+    .result-strip.strip-ceiling::before {
+      background: var(--blue-text);
+    }
+
+    .result-strip.strip-amber {
+      border-color: #E5B96B;
+      background: linear-gradient(90deg, #FEF3DC 0%, #FFFDF8 100%);
+    }
+
+    .result-strip.strip-amber::before {
+      background: #EB8C1E;
+    }
+
+    .strip-left {
+      padding-left: 6px;
+    }
+
+    .strip-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .strip-meta {
+      font-size: 0.76rem;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .strip-arrow {
+      font-size: 1.3rem;
+      color: #94A3B8;
+      font-weight: 400;
+      text-align: center;
+    }
+
+    .strip-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .strip-value-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .strip-hero {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0F172A;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delta-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--brand);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delta-badge.badge-bad {
+      background: var(--red-text);
+    }
+
+    .delta-badge.badge-blue {
+      background: var(--blue-text);
+    }
+
+    .strip-sub {
+      font-size: 0.78rem;
+      color: #334155;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Bottom 2-Column Impact Box matching Prototype */
+    .impact-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #F8FAFC;
+      padding: 12px 18px;
+      gap: 16px;
+    }
+
+    .impact-col {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .impact-col + .impact-col {
+      border-left: 1px solid var(--border);
+      padding-left: 18px;
+    }
+
+    .impact-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .impact-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F172A;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .impact-extra {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Secondary Analytics Card (Charts + Verdict) */
+    .analytics-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .analytics-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .analytics-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin: 0;
+    }
+
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .verdict-good { background: #ECFDF5; color: #166534; border: 1px solid #BBF7D0; }
+    .verdict-warn { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .verdict-bad  { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .verdict-blue { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .chart-subhead {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .legend-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 8px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      color: #334155;
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Bottom Disclaimer & Footer */
+    .disclaimer-banner {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      border-left: 5px solid #DC2626;
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #7F1D1D;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 2px 4px 10px;
+    }
+
+    @media (max-width: 780px) {
+      .inputs-grid,
+      .adv-grid,
+      .charts-grid,
+      .impact-box {
+        grid-template-columns: 1fr;
+      }
+      .field-box.span-2 {
+        grid-column: span 1;
+      }
+      .impact-col + .impact-col {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+        padding-left: 0;
+        padding-top: 12px;
+      }
+      .result-strip {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .strip-arrow {
+        display: none;
+      }
+      .strip-right {
+        align-items: flex-start;
+        text-align: left;
+      }
+      .strip-value-row {
+        justify-content: flex-start;
+      }
+    }
+
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .proto-card, .analytics-card { box-shadow: none; break-inside: avoid; }
+      .btn { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- MAIN PROTOTYPE CARD -->
+    <main class="proto-card">
+      <!-- Header -->
+      <header class="proto-header">
+        <div>
+          <h1>Karawang Rice-Husk Biochar Screening Tool</h1>
+          <p>CITARUMCHAR · GIVA Innovation Challenge (GIC) 2026 — Pre-Investment Screening Tool</p>
+        </div>
+        <div class="header-pills">
+          <span class="pill">Permen LH/BPLH No. 12/2025</span>
+          <span class="pill pill-neutral">Experiment-Anchored</span>
+          <button type="button" class="btn" id="resetBtn">Reset Baseline</button>
+        </div>
+      </header>
+
+      <!-- Top Amber Screening Banner -->
+      <div class="amber-banner" role="note">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true" style="flex-shrink:0">
+          <path d="M12 2L1.5 20.5h21L12 2zm0 5.5l6.8 11.5H5.2L12 7.5z" fill="#D97706"/>
+          <path d="M12 3.2L2.4 20h19.2L12 3.2z" fill="#F59E0B"/>
+          <rect x="11.1" y="9.2" width="1.8" height="6" rx="0.9" fill="#FFFFFF"/>
+          <circle cx="12" cy="17.2" r="1.1" fill="#FFFFFF"/>
+        </svg>
+        <div>
+          <div class="amber-banner-title">SCREENING ESTIMATE ONLY — PILOT COLUMN TESTING REQUIRED ON REAL EFFLUENT</div>
+          <div class="amber-banner-sub">(Permen LH/BPLH No. 12/2025 · ≤ 200 Pt-Co color, ≤ 150 mg/L COD, TCLP leaching)</div>
+        </div>
+      </div>
+
+      <!-- 3-Column Input Grid (Matching Picture + Full Controls) -->
+      <section class="inputs-grid" aria-label="Screening Inputs">
+        <!-- Row 1 -->
+        <div class="field-box">
+          <label for="flowRateNum">Wastewater Flow (Q)</label>
+          <div class="input-shell">
+            <input type="number" id="flowRateNum" min="5" max="100" step="5" value="25" />
+            <span class="unit-tag">m³/day</span>
+          </div>
+          <input type="range" class="mini-slider" id="flowRate" min="5" max="100" step="5" value="25" />
+        </div>
+
+        <div class="field-box">
+          <label for="c0Num">Inlet Dye Conc. (C₀)</label>
+          <div class="input-shell">
+            <input type="number" id="c0Num" min="20" max="300" step="5" value="100" />
+            <span class="unit-tag">mg/L</span>
+          </div>
+          <input type="range" class="mini-slider" id="c0" min="20" max="300" step="5" value="100" />
+        </div>
+
+        <div class="field-box">
+          <label for="cTargetNum">Target Effluent (C<sub>target</sub>)</label>
+          <div class="input-shell">
+            <input type="number" id="cTargetNum" min="0" max="50" step="5" value="10" />
+            <span class="unit-tag">mg/L</span>
+          </div>
+          <input type="range" class="mini-slider" id="cTarget" min="0" max="50" step="5" value="10" />
+        </div>
+
+        <!-- Row 2 -->
+        <div class="field-box">
+          <label for="etaBedNum">Bed Derating (η<sub>bed</sub>)</label>
+          <div class="input-shell">
+            <input type="number" id="etaBedNum" min="0.50" max="0.80" step="0.05" value="0.65" />
+          </div>
+          <input type="range" class="mini-slider" id="etaBed" min="0.50" max="0.80" step="0.05" value="0.65" />
+        </div>
+
+        <div class="field-box">
+          <label for="regenCyclesNum">Regeneration Cycles (N<sub>cyc</sub>)</label>
+          <div class="input-shell">
+            <input type="number" id="regenCyclesNum" min="1" max="5" step="1" value="3" />
+            <span class="unit-tag">cycles</span>
+          </div>
+          <input type="range" class="mini-slider" id="regenCycles" min="1" max="5" step="1" value="3" />
+        </div>
+
+        <div class="field-box">
+          <label for="eSpecDisplay">Pyrolysis Energy (E<sub>spec</sub>)</label>
+          <div class="input-shell">
+            <input type="number" id="eSpecDisplay" value="1.125" disabled />
+            <span class="unit-tag">kWh/kg</span>
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="field-box">
+          <label for="pHuskNum">Husk Price (P<sub>husk</sub>)</label>
+          <div class="input-shell">
+            <input type="number" id="pHuskNum" min="350" max="1500" step="50" value="500" />
+            <span class="unit-tag">IDR/kg</span>
+          </div>
+          <input type="range" class="mini-slider" id="pHusk" min="350" max="1500" step="50" value="500" />
+        </div>
+
+        <div class="field-box">
+          <label for="cacPriceDisplay">CAC Media Cost</label>
+          <div class="input-shell">
+            <input type="number" id="cacPriceDisplay" value="25000" disabled />
+            <span class="unit-tag">IDR/kg</span>
+          </div>
+        </div>
+
+        <div class="field-box">
+          <label for="dyeClass">Dye Class</label>
+          <select class="proto-select" id="dyeClass">
+            <option value="cationic">Cationic (Methylene Blue)</option>
+            <option value="anionic">Anionic (Methyl Orange)</option>
+          </select>
+        </div>
+
+        <!-- Route Selector Full Row -->
+        <div class="field-box span-2">
+          <label for="routeSelect">Primary Adsorbent Route (Strip 1)</label>
+          <select class="proto-select" id="routeSelect"></select>
+        </div>
+
+        <div class="field-box">
+          <label for="qCac">CAC Benchmark</label>
+          <select class="proto-select" id="qCac">
+            <option value="150.0">Standard SME CAC (150.0 mg/g)</option>
+            <option value="173.3">High-Grade Lab CAC (173.3 mg/g)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Collapsible Advanced Karawang Economics -->
+      <details class="adv-panel">
+        <summary>Advanced Karawang Economics (Tariff, Freight, Retention r, Disposal)</summary>
+        <div class="adv-grid">
+          <div class="field-box">
+            <label for="pElec">PLN Electricity Tariff</label>
+            <select class="proto-select" id="pElec">
+              <option value="1035.78">I-3 LWBP (1,035.78 IDR/kWh)</option>
+              <option value="1114.74">I-3 Standard (1,114.74 IDR/kWh)</option>
+              <option value="1444.70">B-2 SME (1,444.70 IDR/kWh)</option>
+            </select>
+          </div>
+
+          <div class="field-box">
+            <label for="freight">Freight Corridor</label>
+            <select class="proto-select" id="freight">
+              <option value="karawang">Local Karawang 20–35 km (120 / 100 IDR/kg)</option>
+              <option value="bandung">Bandung 110–130 km (500 / 270 IDR/kg)</option>
+            </select>
+          </div>
+
+          <div class="field-box">
+            <label for="cDisp">Spent-Media Disposal</label>
+            <select class="proto-select" id="cDisp">
+              <option value="1750">Cement Kiln Co-Firing (1,750 IDR/kg)</option>
+              <option value="3100">PT PPLI B3 Facility (3,100 IDR/kg)</option>
+            </select>
+          </div>
+
+          <div class="field-box">
+            <label for="retentionRNum">Cycle Retention Factor (r)</label>
+            <div class="input-shell">
+              <input type="number" id="retentionRNum" min="0.80" max="1.00" step="0.02" value="0.90" />
+            </div>
+            <input type="range" class="mini-slider" id="retentionR" min="0.80" max="1.00" step="0.02" value="0.90" />
+          </div>
+        </div>
+      </details>
+
+      <!-- 3 HORIZONTAL RESULT STRIPS (EXACTLY LIKE THE PICTURE) -->
+      <section class="strips-stack" aria-label="Screening Results">
+        <!-- Strip 1: Selected Route (Defaults to Unmodified Biochar Filter) -->
+        <div class="result-strip" id="strip1">
+          <div class="strip-left">
+            <div class="strip-name" id="strip1Name">Unmodified Biochar Filter</div>
+            <div class="strip-meta tnum" id="strip1Meta">Demand: 1.82 kg/m³ (13.64 t/yr) · q_e = 28.1 mg/g</div>
+          </div>
+          <div class="strip-arrow" aria-hidden="true">→</div>
+          <div class="strip-right">
+            <div class="strip-value-row">
+              <span class="strip-hero tnum" id="strip1Hero">IDR 16,847 / m³</span>
+              <span class="delta-badge tnum" id="strip1Badge">-31.8% vs. CAC</span>
+            </div>
+            <div class="strip-sub tnum" id="strip1Sub">Media: IDR 4,515/kg</div>
+          </div>
+        </div>
+
+        <!-- Strip 2: KOH-NaOH Activated Filter Benchmark -->
+        <div class="result-strip" id="strip2">
+          <div class="strip-left">
+            <div class="strip-name">KOH–NaOH Activated Filter</div>
+            <div class="strip-meta tnum" id="strip2Meta">Demand: 0.14 kg/m³ (1.07 t/yr) · q_e = 359.7 mg/g</div>
+          </div>
+          <div class="strip-arrow" aria-hidden="true">→</div>
+          <div class="strip-right">
+            <div class="strip-value-row">
+              <span class="strip-hero tnum" id="strip2Hero">IDR 14,377 / m³</span>
+              <span class="delta-badge tnum" id="strip2Badge">-41.8% vs. CAC</span>
+            </div>
+            <div class="strip-sub tnum" id="strip2Sub">Media: IDR 96,464/kg</div>
+          </div>
+        </div>
+
+        <!-- Strip 3: Break-Even Economic Threshold -->
+        <div class="result-strip strip-amber" id="strip3">
+          <div class="strip-left">
+            <div class="strip-name">Break-Even Economic Threshold</div>
+            <div class="strip-meta" id="strip3Meta">Minimum regeneration cycles to beat single-pass CAC</div>
+          </div>
+          <div class="strip-arrow" aria-hidden="true">→</div>
+          <div class="strip-right">
+            <div class="strip-hero tnum" id="strip3Hero">Break-Even at Cycle 2</div>
+            <div class="strip-sub tnum" id="strip3Sub">(N_cyc ≥ 2 vs CAC at IDR 24,692/m³)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM 2-COLUMN IMPACT BAR (EXACTLY LIKE THE PICTURE) -->
+      <section class="impact-box" aria-label="SME & SDG Impact">
+        <div class="impact-col">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="flex-shrink:0">
+            <rect x="4" y="22" width="5" height="9" rx="1" fill="#64748B"/>
+            <rect x="11" y="18" width="5" height="13" rx="1" fill="#64748B"/>
+            <rect x="18" y="13" width="5" height="18" rx="1" fill="#0F766E"/>
+            <rect x="25" y="8" width="5" height="23" rx="1" fill="#0F766E"/>
+            <path d="M5 17L13 12L19 14L29 5" stroke="#166534" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 5H29V10" stroke="#166534" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <div class="impact-label tnum" id="savingsLabel">SME Annual Savings (25 m³/d):</div>
+            <div class="impact-val tnum" id="savingsVal">~IDR 58.8M - 77.4M/yr</div>
+            <div class="impact-extra tnum" id="savingsExtra">Selected route vs. KOH–NaOH benchmark</div>
+          </div>
+        </div>
+
+        <div class="impact-col">
+          <!-- SDG Color Wheel SVG -->
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" style="flex-shrink:0">
+            <circle cx="18" cy="18" r="14" fill="none" stroke="#E2E8F0" stroke-width="6"/>
+            <circle cx="18" cy="18" r="11" fill="none" stroke="#E5243B" stroke-width="5.5" stroke-dasharray="6.9 62.2" stroke-dashoffset="0"/>
+            <circle cx="18" cy="18" r="11" fill="none" stroke="#DDA63A" stroke-width="5.5" stroke-dasharray="6.9 62.2" stroke-dashoffset="-7.5"/>
+            <circle cx="18" cy="18" r="11" fill="none" stroke="#4C9F38" stroke-width="5.5" stroke-dasharray="6.9 62.2" stroke-dashoffset="-15"/>
+            <circle cx="18" cy="18" r="11" fill="none" stroke="#26BDE2" stroke-width="5.5" stroke-dasharray="6.9 62.2" stroke-dashoffset="-22.5"/>
+            <circle cx="18" cy="18" r="11" fill="none" stroke="#FCC30B" stroke-width="5.5" stroke-dasharray="6.9 62.2" stroke-dashoffset="-30"/>
+            <circle cx="18" cy="18" r="11" fill="none" stroke="#A21942" stroke-width="5.5" stroke-dasharray="6.9 62.2" stroke-dashoffset="-37.5"/>
+            <circle cx="18" cy="18" r="11" fill="none" stroke="#FD6925" stroke-width="5.5" stroke-dasharray="6.9 62.2" stroke-dashoffset="-45"/>
+            <circle cx="18" cy="18" r="11" fill="none" stroke="#19486A" stroke-width="5.5" stroke-dasharray="6.9 62.2" stroke-dashoffset="-52.5"/>
+            <circle cx="18" cy="18" r="11" fill="none" stroke="#56C02B" stroke-width="5.5" stroke-dasharray="6.9 62.2" stroke-dashoffset="-60"/>
+          </svg>
+          <div>
+            <div class="impact-label">SDG 6.3 (20-SME Cluster):</div>
+            <div class="impact-val tnum" id="sdgDyeVal">13.5 t/yr Dye Intercepted</div>
+            <div class="impact-extra tnum" id="sdgHuskVal">SDG 12.5: 681.8 t/yr husk (0.285% of 238,942 t/yr surplus)</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VISUAL ANALYTICS & COST BREAKDOWN CARD -->
+    <section class="analytics-card" aria-label="Cost Breakdown and Visual Comparison">
+      <div class="analytics-top">
+        <h2 class="analytics-title">Cost Comparison &amp; Levelized Cost Breakdown</h2>
+        <span class="verdict-pill verdict-warn" id="verdictPill">Caution: Unmodified q_max Anchor — Verify via Pilot</span>
+      </div>
+
+      <div class="charts-grid">
+        <div>
+          <div class="chart-subhead">
+            <span id="barChartTitle">Treatment Cost vs. CAC Baseline (IDR/m³)</span>
+            <span class="tnum" id="barChartSub">CAC: IDR 24,692/m³</span>
+          </div>
+          <svg id="comparisonSvg" viewBox="0 0 420 96" width="100%" height="96" role="img" aria-label="Treatment Cost Comparison"></svg>
+        </div>
+
+        <div>
+          <div class="chart-subhead">
+            <span id="stackChartTitle">100% Levelized Cost Breakdown</span>
+            <span class="tnum" id="stackChartSub">Share of C_treat</span>
+          </div>
+          <svg id="breakdownSvg" viewBox="0 0 420 38" width="100%" height="38" role="img" aria-label="Cost Breakdown"></svg>
+          <div class="legend-grid tnum" id="breakdownLegend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM DISCLAIMER BANNER -->
+    <aside class="disclaimer-banner" role="note">
+      <strong>Pre-Investment Screening Disclaimer:</strong> Desk-based pre-investment screening tool grounded in 156 audited rice-husk batch records (ML predictions intentionally excluded due to LOPO-CV data leakage). Fixed-bed pilot column trials verifying Permen LH/BPLH No. 12/2025 limits (≤ 200 Pt-Co color, ≤ 150 mg/L COD), actual η<sub>bed</sub>, and TCLP leaching safety are mandatory before capital investment.
+    </aside>
+
+    <!-- FOOTER -->
+    <footer class="footer-bar">
+      <span>CITARUMCHAR · One-Man Army, President University · GIC 2026 Track 2</span>
+      <button type="button" class="btn btn-primary" id="printBtn">Print / Save PDF Report</button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const OPERATING_DAYS = 300;
+      const CAC_PRICE = 25000;
+      const REGEN_COST_PER_CYCLE = 1500;
+      const KARAWANG_SURPLUS_T_YR = 238942;
+      const CLUSTER_SMES = 20;
+
+      const FREIGHT_MAP = {
+        karawang: { husk: 120, char: 100 },
+        bandung:  { husk: 500, char: 270 }
+      };
+
+      const ROUTES = {
+        cationic: [
+          {
+            id: 'unmod_qmax',
+            stripName: 'Unmodified Biochar Filter',
+            name: 'Unmodified Biochar (500°C, q_max anchor [11])',
+            q: 28.1, Y_char: 0.40, E_spec: 1.125, C_chem: 0, C_capex: 2000,
+            isRaw: false, mode: 'cost'
+          },
+          {
+            id: 'unmod_qe',
+            stripName: 'Unmodified Biochar (Conservative q_e)',
+            name: 'Unmodified Biochar (500°C, conservative batch q_e [11])',
+            q: 8.67, Y_char: 0.40, E_spec: 1.125, C_chem: 0, C_capex: 2000,
+            isRaw: false, mode: 'cost'
+          },
+          {
+            id: 'koh_naoh',
+            stripName: 'KOH–NaOH Activated Filter',
+            name: 'KOH–NaOH Activated Biochar (800°C [13])',
+            q: 359.7, Y_char: 0.30, E_spec: 1.80, C_chem: 89333, C_capex: 3500,
+            isRaw: false, mode: 'cost'
+          },
+          {
+            id: 'raw_husk',
+            stripName: 'Raw Indonesian Rice Husk',
+            name: 'Raw Indonesian Rice Husk (Unpyrolyzed [27])',
+            q: 15.0, Y_char: 1.00, E_spec: 0.50, C_chem: 0, C_capex: 500,
+            isRaw: true, mode: 'cost'
+          }
+        ],
+        anionic: [
+          {
+            id: 'unmod_anionic',
+            stripName: 'Unmodified Biochar (Anionic MO)',
+            name: 'Unmodified Biochar (Anionic MO [15,25])',
+            q: 4.5, Y_char: 0.40, E_spec: 1.125, C_chem: 0, C_capex: 2000,
+            isRaw: false, mode: 'cost'
+          },
+          {
+            id: 'chitosan_target',
+            stripName: 'Chitosan-Modified Biochar (Target)',
+            name: 'Chitosan-Modified Biochar (Anionic Target [25])',
+            q: 38.75, Y_char: 0.35, E_spec: 0, C_chem: 0, C_capex: 0,
+            isRaw: false, mode: 'ceiling'
+          },
+          {
+            id: 'wrhb_target',
+            stripName: 'WRHB Dual-Functional Char (Target)',
+            name: 'WRHB Dual-Functional Char (Anionic Target [16])',
+            q: 31.5, Y_char: 0.35, E_spec: 0, C_chem: 0, C_capex: 0,
+            isRaw: false, mode: 'ceiling'
+          },
+          {
+            id: 'fe_target',
+            stripName: 'Fe-Modified Biochar (Target)',
+            name: 'Fe-Modified Biochar (Anionic Target [15])',
+            q: 17.2, Y_char: 0.35, E_spec: 0, C_chem: 0, C_capex: 0,
+            isRaw: false, mode: 'ceiling'
+          }
+        ]
+      };
+
+      const DEFAULTS = {
+        dyeClass: 'cationic',
+        routeId: 'unmod_qmax',
+        flowRate: 25,
+        c0: 100,
+        cTarget: 10,
+        etaBed: 0.65,
+        regenCycles: 3,
+        pHusk: 500,
+        pElec: '1035.78',
+        freight: 'karawang',
+        retentionR: 0.90,
+        cDisp: '1750',
+        qCac: '150.0'
+      };
+
+      const el = {
+        flowRate: document.getElementById('flowRate'),
+        flowRateNum: document.getElementById('flowRateNum'),
+        c0: document.getElementById('c0'),
+        c0Num: document.getElementById('c0Num'),
+        cTarget: document.getElementById('cTarget'),
+        cTargetNum: document.getElementById('cTargetNum'),
+        etaBed: document.getElementById('etaBed'),
+        etaBedNum: document.getElementById('etaBedNum'),
+        regenCycles: document.getElementById('regenCycles'),
+        regenCyclesNum: document.getElementById('regenCyclesNum'),
+        eSpecDisplay: document.getElementById('eSpecDisplay'),
+        pHusk: document.getElementById('pHusk'),
+        pHuskNum: document.getElementById('pHuskNum'),
+        dyeClass: document.getElementById('dyeClass'),
+        routeSelect: document.getElementById('routeSelect'),
+        qCac: document.getElementById('qCac'),
+        pElec: document.getElementById('pElec'),
+        freight: document.getElementById('freight'),
+        cDisp: document.getElementById('cDisp'),
+        retentionR: document.getElementById('retentionR'),
+        retentionRNum: document.getElementById('retentionRNum'),
+
+        strip1: document.getElementById('strip1'),
+        strip1Name: document.getElementById('strip1Name'),
+        strip1Meta: document.getElementById('strip1Meta'),
+        strip1Hero: document.getElementById('strip1Hero'),
+        strip1Badge: document.getElementById('strip1Badge'),
+        strip1Sub: document.getElementById('strip1Sub'),
+
+        strip2: document.getElementById('strip2'),
+        strip2Meta: document.getElementById('strip2Meta'),
+        strip2Hero: document.getElementById('strip2Hero'),
+        strip2Badge: document.getElementById('strip2Badge'),
+        strip2Sub: document.getElementById('strip2Sub'),
+
+        strip3Hero: document.getElementById('strip3Hero'),
+        strip3Sub: document.getElementById('strip3Sub'),
+
+        savingsLabel: document.getElementById('savingsLabel'),
+        savingsVal: document.getElementById('savingsVal'),
+        savingsExtra: document.getElementById('savingsExtra'),
+        sdgDyeVal: document.getElementById('sdgDyeVal'),
+        sdgHuskVal: document.getElementById('sdgHuskVal'),
+
+        verdictPill: document.getElementById('verdictPill'),
+        barChartTitle: document.getElementById('barChartTitle'),
+        barChartSub: document.getElementById('barChartSub'),
+        comparisonSvg: document.getElementById('comparisonSvg'),
+        stackChartTitle: document.getElementById('stackChartTitle'),
+        stackChartSub: document.getElementById('stackChartSub'),
+        breakdownSvg: document.getElementById('breakdownSvg'),
+        breakdownLegend: document.getElementById('breakdownLegend'),
+
+        resetBtn: document.getElementById('resetBtn'),
+        printBtn: document.getElementById('printBtn')
+      };
+
+      function fmtInt(n) {
+        return Math.round(n).toLocaleString('en-US');
+      }
+
+      function fmtDec(n, digits) {
+        return Number(n).toLocaleString('en-US', {
+          minimumFractionDigits: digits,
+          maximumFractionDigits: digits
+        });
+      }
+
+      function populateRoutes(preferredId) {
+        const list = ROUTES[el.dyeClass.value];
+        el.routeSelect.innerHTML = '';
+        list.forEach((rt) => {
+          const opt = document.createElement('option');
+          opt.value = rt.id;
+          opt.textContent = rt.name;
+          el.routeSelect.appendChild(opt);
+        });
+        if (preferredId && list.some((r) => r.id === preferredId)) {
+          el.routeSelect.value = preferredId;
+        }
+      }
+
+      function getSelectedRoute() {
+        const list = ROUTES[el.dyeClass.value];
+        return list.find((r) => r.id === el.routeSelect.value) || list[0];
+      }
+
+      function computeNeff(N, r) {
+        let sum = 0;
+        for (let k = 1; k <= N; k++) {
+          sum += Math.pow(r, k - 1);
+        }
+        return sum;
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function calcRouteCost(rt, deltaC, etaBed, N, r, pHusk, pElec, freight, cDisp) {
+        const Neff = computeNeff(N, r);
+        const m_ads = deltaC / (etaBed * rt.q * Neff);
+        const cHusk = pHusk / rt.Y_char;
+        const cElec = rt.E_spec * pElec;
+        const cTrans = rt.isRaw ? freight.husk : freight.char;
+        const U_bio = cHusk + cElec + rt.C_chem + rt.C_capex + cTrans;
+        const C_regen = (N - 1) * REGEN_COST_PER_CYCLE;
+        const C_treat = m_ads * (U_bio + C_regen + cDisp);
+        return { m_ads, U_bio, C_regen, C_treat, cHusk, cElec, cTrans };
+      }
+
+      function renderComparisonBar(bioCost, cacCost, isCeiling, maxAllowable) {
+        const width = 420;
+        const leftLabelW = 122;
+        const rightPad = 96;
+        const barMaxW = width - leftLabelW - rightPad;
+
+        if (isCeiling) {
+          const wCac = barMaxW;
+          const bioLabel = maxAllowable >= 0 ? `Max ${fmtInt(maxAllowable)}/kg` : 'Unviable (<0)';
+          el.comparisonSvg.innerHTML = `
+            <g font-family="Inter, system-ui, sans-serif" font-size="11">
+              <text x="0" y="28" fill="#1E293B" font-weight="600">Target @ Ceiling</text>
+              <rect x="${leftLabelW}" y="13" width="${wCac.toFixed(1)}" height="22" rx="5" fill="#2563EB" opacity="0.88" />
+              <text x="${leftLabelW + wCac + 8}" y="28" fill="#1D4ED8" font-weight="700" style="font-variant-numeric:tabular-nums">IDR ${fmtInt(cacCost)}</text>
+              <text x="${leftLabelW + 8}" y="28" fill="#FFFFFF" font-weight="600" font-size="10">${escapeHtml(bioLabel)}</text>
+
+              <text x="0" y="68" fill="#475569" font-weight="600">CAC Baseline</text>
+              <rect x="${leftLabelW}" y="53" width="${wCac.toFixed(1)}" height="22" rx="5" fill="#64748B" />
+              <text x="${leftLabelW + wCac + 8}" y="68" fill="#334155" font-weight="700" style="font-variant-numeric:tabular-nums">IDR ${fmtInt(cacCost)}</text>
+            </g>
+          `;
+          return;
+        }
+
+        const maxVal = Math.max(bioCost, cacCost, 1);
+        const wBio = Math.max((bioCost / maxVal) * barMaxW, 3);
+        const wCac = Math.max((cacCost / maxVal) * barMaxW, 3);
+        const bioColor = bioCost <= cacCost ? '#0F766E' : '#B91C1C';
+
+        el.comparisonSvg.innerHTML = `
+          <g font-family="Inter, system-ui, sans-serif" font-size="11">
+            <text x="0" y="28" fill="#1E293B" font-weight="600">Selected Biochar</text>
+            <rect x="${leftLabelW}" y="13" width="${wBio.toFixed(1)}" height="22" rx="5" fill="${bioColor}" />
+            <text x="${(leftLabelW + wBio + 8).toFixed(1)}" y="28" fill="${bioColor}" font-weight="700" style="font-variant-numeric:tabular-nums">IDR ${fmtInt(bioCost)}</text>
+
+            <text x="0" y="68" fill="#475569" font-weight="600">CAC Baseline</text>
+            <rect x="${leftLabelW}" y="53" width="${wCac.toFixed(1)}" height="22" rx="5" fill="#64748B" />
+            <text x="${(leftLabelW + wCac + 8).toFixed(1)}" y="68" fill="#334155" font-weight="700" style="font-variant-numeric:tabular-nums">IDR ${fmtInt(cacCost)}</text>
+          </g>
+        `;
+      }
+
+      function renderBreakdownBar(segments, total) {
+        const width = 420;
+        if (total <= 0) {
+          el.breakdownSvg.innerHTML = `<rect x="0" y="6" width="${width}" height="24" rx="6" fill="#E2E8F0" />`;
+          el.breakdownLegend.innerHTML = '<span class="legend-item">No treatment cost at zero dye delta.</span>';
+          return;
+        }
+        let x = 0;
+        let rects = '';
+        let legendHtml = '';
+        segments.forEach((seg) => {
+          const share = seg.val / total;
+          if (share <= 0) return;
+          const w = share * width;
+          rects += `<rect x="${x.toFixed(2)}" y="6" width="${w.toFixed(2)}" height="24" fill="${seg.color}" />`;
+          x += w;
+          legendHtml += `
+            <span class="legend-item">
+              <span class="legend-swatch" style="background:${seg.color}"></span>
+              <span>${escapeHtml(seg.label)}: <strong>${fmtDec(share * 100, 1)}%</strong></span>
+            </span>
+          `;
+        });
+        el.breakdownSvg.innerHTML = `
+          <defs><clipPath id="stackClip"><rect x="0" y="6" width="${width}" height="24" rx="6" /></clipPath></defs>
+          <g clip-path="url(#stackClip)">${rects}</g>
+        `;
+        el.breakdownLegend.innerHTML = legendHtml;
+      }
+
+      function update() {
+        const route = getSelectedRoute();
+        const flowRate = Number(el.flowRate.value);
+        const c0 = Number(el.c0.value);
+        const cTarget = Number(el.cTarget.value);
+        const etaBed = Number(el.etaBed.value);
+        const pHusk = Number(el.pHusk.value);
+        const pElec = Number(el.pElec.value);
+        const freight = FREIGHT_MAP[el.freight.value];
+        const r = Number(el.retentionR.value);
+        const cDisp = Number(el.cDisp.value);
+        const qCac = Number(el.qCac.value);
+
+        let N = Number(el.regenCycles.value);
+        if (route.isRaw) {
+          N = 1;
+          el.regenCycles.value = '1';
+          el.regenCyclesNum.value = '1';
+          el.regenCycles.disabled = true;
+          el.regenCyclesNum.disabled = true;
+        } else {
+          el.regenCycles.disabled = false;
+          el.regenCyclesNum.disabled = false;
+        }
+
+        el.eSpecDisplay.value = route.mode === 'ceiling' ? '0.000' : route.E_spec;
+
+        const deltaC = Math.max(0, c0 - cTarget);
+        const annualVol = flowRate * OPERATING_DAYS;
+
+        // CAC Baseline
+        const m_CAC = deltaC / (etaBed * qCac * 1.0);
+        const C_CAC = m_CAC * (CAC_PRICE + cDisp);
+
+        // Strip 2: KOH-NaOH Activated Benchmark (always computed at current process settings)
+        const kohRoute = ROUTES.cationic[2];
+        const kohRes = calcRouteCost(kohRoute, deltaC, etaBed, N, r, pHusk, pElec, freight, cDisp);
+        const kohPct = C_CAC > 0 ? ((kohRes.C_treat - C_CAC) / C_CAC) * 100 : 0;
+        const kohBetter = kohRes.C_treat <= C_CAC;
+
+        el.strip2.className = `result-strip ${kohBetter ? '' : 'strip-costly'}`;
+        el.strip2Meta.textContent = `Demand: ${fmtDec(kohRes.m_ads, 2)} kg/m³ (${fmtDec((kohRes.m_ads * annualVol) / 1000, 2)} t/yr) · q_e = 359.7 mg/g`;
+        el.strip2Hero.textContent = `IDR ${fmtInt(kohRes.C_treat)} / m³`;
+        el.strip2Badge.textContent = `${kohPct > 0 ? '+' : ''}${fmtDec(kohPct, 1)}% vs. CAC`;
+        el.strip2Badge.className = `delta-badge ${kohBetter ? '' : 'badge-bad'} tnum`;
+        el.strip2Sub.textContent = `Media: IDR ${fmtInt(kohRes.U_bio)}/kg`;
+
+        // Strip 1: Selected Route
+        el.strip1Name.textContent = route.stripName;
+        const isCeiling = route.mode === 'ceiling';
+        let routeSavingsM = 0;
+        const kohSavingsM = ((C_CAC - kohRes.C_treat) * annualVol) / 1e6;
+
+        if (isCeiling) {
+          const Neff = computeNeff(N, r);
+          const m_ads = deltaC / (etaBed * route.q * Neff);
+          const C_regen = (N - 1) * REGEN_COST_PER_CYCLE;
+          const U_bio_max = m_ads > 0 ? (C_CAC / m_ads) - C_regen - cDisp : 0;
+
+          el.strip1.className = 'result-strip strip-ceiling';
+          el.strip1Meta.textContent = `Demand: ${fmtDec(m_ads, 2)} kg/m³ (${fmtDec((m_ads * annualVol) / 1000, 2)} t/yr) · q_e = ${fmtDec(route.q, 2)} mg/g`;
+          el.strip1Hero.textContent = `Max IDR ${fmtInt(U_bio_max)} / kg`;
+          el.strip1Badge.textContent = 'Target Ceiling (Eq. 7)';
+          el.strip1Badge.className = 'delta-badge badge-blue tnum';
+          el.strip1Sub.textContent = `Matches CAC at IDR ${fmtInt(C_CAC)}/m³ (N=${N})`;
+
+          el.strip3Hero.textContent = 'Target Ceiling Mode';
+          el.strip3Sub.textContent = `(Synthesis U_bio must stay ≤ IDR ${fmtInt(U_bio_max)}/kg)`;
+
+          el.barChartTitle.textContent = 'Target Ceiling vs. CAC Baseline (IDR/m³)';
+          el.barChartSub.textContent = `CAC: IDR ${fmtInt(C_CAC)}/m³`;
+          renderComparisonBar(C_CAC, C_CAC, true, U_bio_max);
+
+          el.stackChartTitle.textContent = 'CAC-Matched Cost Allocation (IDR/m³)';
+          el.stackChartSub.textContent = 'Headroom vs. Regen & Disposal';
+          if (U_bio_max > 0) {
+            renderBreakdownBar([
+              { label: 'Max Media Headroom', val: m_ads * U_bio_max, color: '#2563EB' },
+              { label: 'Regen', val: m_ads * C_regen, color: '#F59E0B' },
+              { label: 'Disposal', val: m_ads * cDisp, color: '#64748B' }
+            ], C_CAC);
+          } else {
+            renderBreakdownBar([
+              { label: 'Regen', val: m_ads * C_regen, color: '#F59E0B' },
+              { label: 'Disposal', val: m_ads * cDisp, color: '#64748B' }
+            ], m_ads * (C_regen + cDisp));
+          }
+
+          el.savingsLabel.textContent = `SME Annual Savings (${flowRate} m³/d):`;
+          el.savingsVal.textContent = `KOH–NaOH saves IDR ${fmtDec(kohSavingsM, 1)}M/yr`;
+          el.savingsExtra.textContent = `Anionic route in Tier 2 ceiling mode`;
+        } else {
+          const res = calcRouteCost(route, deltaC, etaBed, N, r, pHusk, pElec, freight, cDisp);
+          const pctDelta = C_CAC > 0 ? ((res.C_treat - C_CAC) / C_CAC) * 100 : 0;
+          const isBetter = res.C_treat <= C_CAC;
+          routeSavingsM = ((C_CAC - res.C_treat) * annualVol) / 1e6;
+
+          el.strip1.className = `result-strip ${isBetter ? '' : 'strip-costly'}`;
+          el.strip1Meta.textContent = `Demand: ${fmtDec(res.m_ads, 2)} kg/m³ (${fmtDec((res.m_ads * annualVol) / 1000, 2)} t/yr) · q_e = ${fmtDec(route.q, 2)} mg/g`;
+          el.strip1Hero.textContent = `IDR ${fmtInt(res.C_treat)} / m³`;
+          el.strip1Badge.textContent = `${pctDelta > 0 ? '+' : ''}${fmtDec(pctDelta, 1)}% vs. CAC`;
+          el.strip1Badge.className = `delta-badge ${isBetter ? '' : 'badge-bad'} tnum`;
+          el.strip1Sub.textContent = `Media: IDR ${fmtInt(res.U_bio)}/kg`;
+
+          // Strip 3: Break-even cycle scan (N = 1..5)
+          let breakEvenN = null;
+          if (!route.isRaw && deltaC > 0) {
+            for (let nScan = 1; nScan <= 5; nScan++) {
+              const scanRes = calcRouteCost(route, deltaC, etaBed, nScan, r, pHusk, pElec, freight, cDisp);
+              if (scanRes.C_treat <= C_CAC) {
+                breakEvenN = nScan;
+                break;
+              }
+            }
+          } else if (route.isRaw && isBetter && deltaC > 0) {
+            breakEvenN = 1;
+          }
+
+          if (breakEvenN !== null) {
+            el.strip3Hero.textContent = `Break-Even at Cycle ${breakEvenN}`;
+            el.strip3Sub.textContent = `(N_cyc ≥ ${breakEvenN} vs CAC at IDR ${fmtInt(C_CAC)}/m³)`;
+          } else {
+            el.strip3Hero.textContent = route.isRaw ? 'Single-Pass Only (N = 1)' : 'Break-Even Not Reached (N > 5)';
+            el.strip3Sub.textContent = `(Exceeds CAC at IDR ${fmtInt(C_CAC)}/m³)`;
+          }
+
+          el.barChartTitle.textContent = 'Treatment Cost vs. CAC Baseline (IDR/m³)';
+          el.barChartSub.textContent = `CAC: IDR ${fmtInt(C_CAC)}/m³`;
+          renderComparisonBar(res.C_treat, C_CAC, false, 0);
+
+          el.stackChartTitle.textContent = '100% Levelized Cost Breakdown';
+          el.stackChartSub.textContent = `Total: IDR ${fmtInt(res.C_treat)}/m³`;
+          const totalPerKg = res.U_bio + res.C_regen + cDisp;
+          renderBreakdownBar([
+            { label: 'Husk', val: res.cHusk, color: '#166534' },
+            { label: 'Electricity', val: res.cElec, color: '#22C55E' },
+            { label: 'Reagents', val: route.C_chem, color: '#0EA5E9' },
+            { label: 'CapEx/O&M', val: route.C_capex, color: '#6366F1' },
+            { label: 'Freight', val: res.cTrans, color: '#14B8A6' },
+            { label: 'Regen', val: res.C_regen, color: '#F59E0B' },
+            { label: 'Disposal', val: cDisp, color: '#64748B' }
+          ], totalPerKg);
+
+          // Savings range summary
+          el.savingsLabel.textContent = `SME Annual Savings (${flowRate} m³/d):`;
+          if (route.id === 'koh_naoh') {
+            el.savingsVal.textContent = `IDR ${fmtDec(kohSavingsM, 1)}M/yr`;
+            el.savingsExtra.textContent = `KOH–NaOH Activated Biochar vs. CAC`;
+          } else if (routeSavingsM >= 0 && kohSavingsM >= 0) {
+            const lo = Math.min(routeSavingsM, kohSavingsM);
+            const hi = Math.max(routeSavingsM, kohSavingsM);
+            el.savingsVal.textContent = `~IDR ${fmtDec(lo, 1)}M - ${fmtDec(hi, 1)}M/yr`;
+            el.savingsExtra.textContent = `${route.stripName} to KOH–NaOH range`;
+          } else {
+            el.savingsVal.textContent = routeSavingsM >= 0
+              ? `Saves IDR ${fmtDec(routeSavingsM, 1)}M/yr`
+              : `Excess IDR ${fmtDec(Math.abs(routeSavingsM), 1)}M/yr`;
+            el.savingsExtra.textContent = `KOH–NaOH benchmark saves IDR ${fmtDec(kohSavingsM, 1)}M/yr`;
+          }
+        }
+
+        // SDG 6.3 & 12.5
+        const Neff = computeNeff(N, r);
+        const m_ads_sel = deltaC / (etaBed * route.q * Neff);
+        const dye20_t = ((deltaC * annualVol) / 1e6) * CLUSTER_SMES;
+        const husk20_t = (m_ads_sel * annualVol * CLUSTER_SMES) / (route.Y_char * 1000);
+        const pctSurplus = (husk20_t / KARAWANG_SURPLUS_T_YR) * 100;
+
+        el.sdgDyeVal.textContent = `${fmtDec(dye20_t, 1)} t/yr Dye Intercepted`;
+        el.sdgHuskVal.textContent = `SDG 12.5: ${fmtDec(husk20_t, 1)} t/yr husk (${fmtDec(pctSurplus, 3)}% of 238,942 t/yr surplus)`;
+
+        // Verdict pill
+        let vText = '';
+        let vClass = 'verdict-good';
+        if (route.id === 'unmod_anionic') {
+          vText = 'Unworkable on Anionic — Use Modified Route';
+          vClass = 'verdict-bad';
+        } else if (route.mode === 'ceiling') {
+          vText = 'Tier 2 Target Ceiling Mode';
+          vClass = 'verdict-blue';
+        } else if (route.isRaw) {
+          vText = 'Caution: High Bulk & Single-Pass Only';
+          vClass = 'verdict-bad';
+        } else {
+          const res = calcRouteCost(route, deltaC, etaBed, N, r, pHusk, pElec, freight, cDisp);
+          if (res.C_treat > C_CAC) {
+            vText = 'Above CAC Cost — Increase Cycles (N)';
+            vClass = 'verdict-bad';
+          } else if (route.id === 'unmod_qmax') {
+            vText = 'Caution: Unmodified q_max Anchor — Verify via Pilot';
+            vClass = 'verdict-warn';
+          } else {
+            vText = 'Tier 1 Viable · BaaS Recommended';
+            vClass = 'verdict-good';
+          }
+        }
+        el.verdictPill.className = `verdict-pill ${vClass}`;
+        el.verdictPill.textContent = vText;
+      }
+
+      function bindPair(rangeEl, numEl) {
+        rangeEl.addEventListener('input', () => {
+          numEl.value = rangeEl.value;
+          update();
+        });
+        numEl.addEventListener('input', () => {
+          const min = parseFloat(rangeEl.min);
+          const max = parseFloat(rangeEl.max);
+          let val = parseFloat(numEl.value);
+          if (!isNaN(val)) {
+            if (val < min) val = min;
+            if (val > max) val = max;
+            rangeEl.value = val;
+            update();
+          }
+        });
+      }
+
+      bindPair(el.flowRate, el.flowRateNum);
+      bindPair(el.c0, el.c0Num);
+      bindPair(el.cTarget, el.cTargetNum);
+      bindPair(el.etaBed, el.etaBedNum);
+      bindPair(el.regenCycles, el.regenCyclesNum);
+      bindPair(el.pHusk, el.pHuskNum);
+      bindPair(el.retentionR, el.retentionRNum);
+
+      el.dyeClass.addEventListener('change', () => {
+        populateRoutes();
+        update();
+      });
+
+      [el.routeSelect, el.qCac, el.pElec, el.freight, el.cDisp].forEach((node) => {
+        node.addEventListener('change', update);
+      });
+
+      function resetBaseline() {
+        el.dyeClass.value = DEFAULTS.dyeClass;
+        populateRoutes(DEFAULTS.routeId);
+        el.flowRate.value = el.flowRateNum.value = DEFAULTS.flowRate;
+        el.c0.value = el.c0Num.value = DEFAULTS.c0;
+        el.cTarget.value = el.cTargetNum.value = DEFAULTS.cTarget;
+        el.etaBed.value = el.etaBedNum.value = DEFAULTS.etaBed;
+        el.regenCycles.value = el.regenCyclesNum.value = DEFAULTS.regenCycles;
+        el.pHusk.value = el.pHuskNum.value = DEFAULTS.pHusk;
+        el.pElec.value = DEFAULTS.pElec;
+        el.freight.value = DEFAULTS.freight;
+        el.retentionR.value = el.retentionRNum.value = DEFAULTS.retentionR;
+        el.cDisp.value = DEFAULTS.cDisp;
+        el.qCac.value = DEFAULTS.qCac;
+        update();
+      }
+
+      el.resetBtn.addEventListener('click', resetBaseline);
+      el.printBtn.addEventListener('click', () => window.print());
+
+      resetBaseline();
+    })();
+  </script>
+</body>
+</html>

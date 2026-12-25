@@ -1,0 +1,79 @@
+{
+  "_README": "Fill every null from a verified source. The script stops with [STILL MISSING: path] on any null. Use 0 (not null) only where the cost is truly zero, e.g. c_chem for raw husk.",
+  "flow_m3_day": null,
+  "c0_mg_L": null,
+  "c_target_mg_L": null,
+  "eta_bed": null,
+  "n_cyc": null,
+  "r": null,
+  "max_cycles_scanned": 5,
+  "table5_transport_scenario": "karawang_local",
+  "c_trans_idr_kg": {
+    "karawang_local": null,
+    "bandung_majalaya": null
+  },
+  "q_hat_mg_g": {
+    "raw_husk": {
+      "cationic": null,
+      "anionic": null
+    },
+    "unmodified_biochar": {
+      "cationic": null,
+      "anionic": null
+    },
+    "activated_biochar": {
+      "cationic": null,
+      "anionic": null
+    },
+    "cac": {
+      "cationic": null,
+      "anionic": null
+    }
+  },
+  "routes": {
+    "raw_husk": {
+      "p_husk_idr_kg": null,
+      "y_char": null,
+      "c_energy_idr_kg": null,
+      "c_chem_idr_kg": null,
+      "c_capex_op_idr_kg": null,
+      "c_regen_per_cycle_idr_kg": null,
+      "c_disp_idr_kg": null
+    },
+    "unmodified_biochar": {
+      "p_husk_idr_kg": null,
+      "y_char": null,
+      "c_energy_idr_kg": null,
+      "c_chem_idr_kg": null,
+      "c_capex_op_idr_kg": null,
+      "c_regen_per_cycle_idr_kg": null,
+      "c_disp_idr_kg": null
+    },
+    "activated_biochar": {
+      "p_husk_idr_kg": null,
+      "y_char": null,
+      "c_energy_idr_kg": null,
+      "c_chem_idr_kg": null,
+      "c_capex_op_idr_kg": null,
+      "c_regen_per_cycle_idr_kg": null,
+      "c_disp_idr_kg": null
+    },
+    "cac": {
+      "price_idr_kg": null,
+      "n_cyc": 1,
+      "r": 1.0,
+      "c_regen_per_cycle_idr_kg": 0,
+      "c_disp_idr_kg": null
+    }
+  },
+  "cluster": {
+    "n_smes": null,
+    "flow_per_sme_m3_day": null
+  },
+  "operating_days_per_year": null,
+  "karawang_husk_t_yr": {
+    "low": null,
+    "high": null
+  },
+  "sdg_route": "activated_biochar"
+}
